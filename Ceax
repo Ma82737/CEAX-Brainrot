@@ -1,0 +1,54 @@
+--// Basit Checkpoint Script (Delta & Codex uyumlu)
+
+-- GUI oluştur
+local ScreenGui = Instance.new("ScreenGui")
+local Frame = Instance.new("Frame")
+local SetBtn = Instance.new("TextButton")
+local ToBtn = Instance.new("TextButton")
+
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+Frame.Parent = ScreenGui
+Frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+Frame.Position = UDim2.new(0.05, 0, 0.3, 0)
+Frame.Size = UDim2.new(0, 150, 0, 120)
+Frame.Active = true
+Frame.Draggable = true
+
+SetBtn.Parent = Frame
+SetBtn.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+SetBtn.Position = UDim2.new(0.1, 0, 0.15, 0)
+SetBtn.Size = UDim2.new(0.8, 0, 0.3, 0)
+SetBtn.Font = Enum.Font.SourceSansBold
+SetBtn.Text = "Set Checkpoint"
+SetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SetBtn.TextSize = 16
+
+ToBtn.Parent = Frame
+ToBtn.BackgroundColor3 = Color3.fromRGB(34, 139, 34)
+ToBtn.Position = UDim2.new(0.1, 0, 0.55, 0)
+ToBtn.Size = UDim2.new(0.8, 0, 0.3, 0)
+ToBtn.Font = Enum.Font.SourceSansBold
+ToBtn.Text = "To Checkpoint"
+ToBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToBtn.TextSize = 16
+
+-- Checkpoint değişkeni
+local checkpoint = nil
+
+-- Set Checkpoint
+SetBtn.MouseButton1Click:Connect(function()
+	local hrp = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if hrp then
+		checkpoint = hrp.CFrame
+		SetBtn.Text = "Kaydedildi!"
+		wait(1.5)
+		SetBtn.Text = "Set Checkpoint"
+	end
+end)
+
+-- Teleport
+ToBtn.MouseButton1Click:Connect(function()
+	local hrp = game.Players.LocalPlayer.Character and game.Players.LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if hrp and checkpoint
